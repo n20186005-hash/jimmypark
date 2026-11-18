@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { seo } from '../data/attraction';
+import { nearbyGuides } from '../data/nearbyGuides';
 
 /**
  * Sitemap（建置時自動產生）
@@ -17,6 +18,8 @@ const pages: { path: string; changefreq: string; priority: string; images?: stri
   { path: '/food', changefreq: 'monthly', priority: '0.8' },
   { path: '/postcard', changefreq: 'monthly', priority: '0.7' },
   { path: '/privacy', changefreq: 'yearly', priority: '0.3' },
+  { path: '/nearby', changefreq: 'monthly', priority: '0.9' },
+  ...nearbyGuides.map((guide) => ({ path: `/nearby/${guide.slug}`, changefreq: 'monthly', priority: '0.8', images: guide.image ? [`${seo.url}/images/${guide.image}`] : [] })),
 ];
 
 export const GET: APIRoute = () => {

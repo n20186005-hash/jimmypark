@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { nearbyGuides } from '../../data/nearbyGuides';
+---
+<BaseLayout title="宜蘭幾米公園周邊景點｜8 個站前與舊城景點散步攻略" description="從宜蘭火車站、丟丟噹森林、幾米主題廣場走到宜蘭文學館、設治紀念館、酒廠、東門夜市和河濱公園；查看各景點完整介紹與專屬地圖導航。">
+  <header class="border-b border-forest/10 bg-[#fff9ec]"><nav class="container-shell flex flex-wrap justify-between gap-4 py-5 font-bold text-forest"><a href="/">JIMMY PARK · 幾米公園</a><a href="/route">散步路線</a></nav></header>
+  <main id="main-content" class="storybook bg-paper"><section class="section-pad bg-[#e4efeb]"><div class="container-shell"><p class="section-kicker">EXPLORE YILAN</p><h1 class="mt-5 text-5xl font-bold text-forest-dark">幾米公園周邊景點</h1><p class="mt-6 max-w-3xl text-lg leading-8 text-ink/70">從站前公共藝術到舊城文化館舍，依照興趣挑選路線。每個地點都有獨立介紹與地圖連結，步行時間為估算，開放規定請向各管理單位確認。</p></div></section>
+  <section class="section-pad"><div class="container-shell grid gap-5 md:grid-cols-2 lg:grid-cols-3">{nearbyGuides.map((guide) => <a href={`/nearby/${guide.slug}`} class="card-soft flex flex-col overflow-hidden transition hover:-translate-y-1 hover:shadow-xl">{guide.image && <img src={`/images/${guide.image}`} alt={`${guide.name}實景`} loading="lazy" class="aspect-[16/9] w-full object-cover" />}<div class="p-7"><p class="text-xs font-bold tracking-wider text-coral">{guide.category} · 步行 {guide.walk}</p><h2 class="mt-3 text-2xl font-bold text-forest-dark">{guide.name}</h2><p class="mt-4 leading-7 text-ink/70">{guide.intro}</p><span class="mt-5 inline-block font-bold text-forest">景點完整指南 →</span></div></a>)}</div></section></main>
+  <footer class="bg-[#1b302a] px-4 py-8 text-sm text-white/75"><div class="container-shell flex flex-wrap justify-between gap-4"><p>© 2026 宜蘭幾米公園 · 版權所有</p><p>本網站是獨立旅遊資訊項目，與政府機構或官方組織無關聯。</p><a href="/privacy" class="underline">隱私與聲明</a></div></footer>
+</BaseLayout>

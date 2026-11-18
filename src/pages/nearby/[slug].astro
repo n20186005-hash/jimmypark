@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { nearbyGuides, nearbyMapUrl } from '../../data/nearbyGuides';
+
+export function getStaticPaths() {
+  return nearbyGuides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const mapUrl = nearbyMapUrl(guide.name, guide.address);
+const title = `${guide.name}｜位置、歷史特色、交通與散步路線｜宜蘭幾米公園周邊`;
+const description = `${guide.name}完整旅遊指南：${guide.intro}提供歷史背景、觀察重點、步行建議、拍照位置與獨立 Google 地圖導航。`;
+const pageUrl = `https://jimmypark.org/nearby/${guide.slug}`;
+const schema = {
+  '@context': 'https://schema.org', '@graph': [
+    { '@type': 'TouristAttraction', name: guide.name, description: guide.intro, url: pageUrl, hasMap: mapUrl, image: guide.image ? `https://jimmypark.org/images/${guide.image}` : undefined,
+      address: { '@type': 'PostalAddress', streetAddress: guide.address, addressLocality: '宜蘭市', addressRegion: '宜蘭縣', addressCountry: 'TW' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '幾米公園', item: 'https://jimmypark.org/' },
+      { '@type': 'ListItem', position: 2, name: '周邊景點', item: 'https://jimmypark.org/nearby' },
+      { '@type': 'ListItem', position: 3, name: guide.name, item: pageUrl },
+    ] },
+  ],
+};
+const related = nearbyGuides.filter((item) => item.slug !== guide.slug).slice(0, 4);
+---
+
+<BaseLayout title={title} description={description} image={guide.image ? `/images/${guide.image}` : '/images/og-jimmypark.jpg'}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <header class="border-b border-forest/10 bg-[#fff9ec]">
+    <nav class="container-shell flex flex-wrap items-center justify-between gap-4 py-5 text-sm font-bold text-forest" aria-label="頁面導覽">
+      <a href="/">JIMMY PARK · 幾米公園</a>
+      <div class="flex flex-wrap gap-5"><a href="/nearby">周邊景點</a><a href="/route">散步路線</a><a href="/photo-guide">拍照指南</a></div>
+    </nav>
+  </header>
+  <main id="main-content" class="storybook bg-paper text-ink">
+    <section class="section-pad bg-[#e4efeb]">
+      <div class="container-shell grid items-center gap-10 lg:grid-cols-2">
+        <div>
+          <p class="section-kicker">宜蘭站前與舊城 · {guide.category}</p>
+          <h1 class="mt-5 text-5xl font-bold leading-tight text-forest-dark sm:text-6xl">{guide.name}</h1>
+          <p class="mt-6 text-lg leading-8 text-ink/75">{guide.intro}</p>
+          <div class="mt-6 flex flex-wrap gap-3 text-sm font-bold"><span class="rounded-full bg-white/80 px-4 py-2">從幾米公園步行 {guide.walk}</span><span class="rounded-full bg-white/80 px-4 py-2">{guide.hours}</span></div>
+          <div class="mt-7 flex flex-wrap gap-3"><a href={mapUrl} target="_blank" rel="noopener noreferrer" class="rounded-full bg-forest px-6 py-3 font-bold text-white">在 Google 地圖查看 {guide.name} ↗</a><a href="/route" class="rounded-full border border-forest/25 px-6 py-3 font-bold text-forest">安排散步路線</a></div>
+        </div>
+        {guide.image ? <img src={`/images/${guide.image}`} alt={`${guide.name}實景`} class="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-xl" loading="eager" /> : <div class="rounded-[2rem] border-2 border-forest/15 bg-white/60 p-10"><p class="text-sm font-bold tracking-widest text-forest/70">宜蘭舊城漫遊</p><p class="mt-6 text-3xl font-bold leading-snug text-forest-dark">從繪本藝術，走向城市的日常風景。</p><p class="mt-6 leading-8 text-ink/65">此頁尚無經核對的專屬照片。請利用地圖確認地點與現場景觀。</p></div>}
+      </div>
+    </section>
+    <section class="section-pad"><div class="container-shell grid gap-8 lg:grid-cols-3">
+      <article class="card-soft p-7"><h2 class="text-2xl font-bold text-forest-dark">基本資訊</h2><dl class="mt-5 space-y-4 leading-7"><div><dt class="font-bold">景點名稱</dt><dd>{guide.name}</dd></div><div><dt class="font-bold">地址</dt><dd>{guide.address}</dd></div><div><dt class="font-bold">從幾米公園步行</dt><dd>{guide.walk}（估算）</dd></div><div><dt class="font-bold">開放時間</dt><dd>{guide.hours}</dd></div><div><dt class="font-bold">門票</dt><dd>{guide.admission}</dd></div><div><dt class="font-bold">資料核對</dt><dd>2026 年 11 月 18 日 · <a class="font-bold text-forest underline" href={guide.sourceUrl} target="_blank" rel="noopener noreferrer">查看景點官方／政府資料 ↗</a></dd></div></dl></article>
+      <article class="card-soft p-7 lg:col-span-2"><h2 class="text-2xl font-bold text-forest-dark">歷史背景與地方故事</h2><p class="mt-5 leading-8 text-ink/70">{guide.history}</p><h2 class="mt-8 text-2xl font-bold text-forest-dark">建築、景觀與觀察重點</h2><p class="mt-4 leading-8 text-ink/70">{guide.details}</p></article>
+    </div></section>
+    <section class="section-pad bg-[#fffdf7]"><div class="container-shell grid gap-10 lg:grid-cols-2">
+      <div><p class="section-kicker">WALKING ROUTE</p><h2 class="mt-4 text-3xl font-bold text-forest-dark">建議步行順序</h2><ol class="mt-7 space-y-4">{guide.route.map((step, i) => <li class="flex items-start gap-4 rounded-2xl bg-paper p-5"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-sun font-bold text-forest-dark">{i + 1}</span><span class="leading-7">{step}</span></li>)}</ol></div>
+      <div class="space-y-7"><div class="card-soft p-7"><h2 class="text-2xl font-bold text-forest-dark">拍照機位</h2><p class="mt-4 leading-8 text-ink/70">{guide.photo}</p></div><div class="card-soft p-7"><h2 class="text-2xl font-bold text-forest-dark">參觀須知</h2><p class="mt-4 leading-8 text-ink/70">{guide.notice}</p><p class="mt-3 leading-8 text-ink/70">若遇雨天、施工或特殊活動，請依現場標示調整路線。</p></div></div>
+    </div></section>
+    <section class="section-pad"><div class="container-shell"><h2 class="text-3xl font-bold text-forest-dark">交通指南與地圖</h2><p class="mt-4 max-w-3xl leading-8 text-ink/70">地址：{guide.address}。可搭火車到宜蘭站，再依地圖步行前往。自行開車請使用下方景點專屬名稱與地址搜尋導航，停車資訊以周邊停車場現場公告為準。</p><a class="mt-6 inline-flex rounded-full bg-forest px-6 py-3 font-bold text-white" href={mapUrl} target="_blank" rel="noopener noreferrer">開啟 {guide.name} 的 Google 地圖 ↗</a><h2 class="mt-14 text-3xl font-bold text-forest-dark">附近值得同遊</h2><div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{related.map((item) => <a class="card-soft p-5 hover:shadow-lg" href={`/nearby/${item.slug}`}><span class="text-xs font-bold text-coral">{item.category}</span><h3 class="mt-2 text-xl font-bold text-forest-dark">{item.name}</h3><p class="mt-3 text-sm leading-6 text-ink/70">{item.intro}</p><span class="mt-4 inline-block font-bold text-forest">閱讀導覽 →</span></a>)}</div></div></section>
+  </main>
+  <footer class="bg-[#1b302a] px-4 py-8 text-sm text-white/75"><div class="container-shell flex flex-wrap justify-between gap-4"><p>© 2026 {guide.name} · 版權所有</p><p>本網站是獨立旅遊資訊項目，與政府機構或官方組織無關聯。</p><a href="/privacy" class="underline">隱私與聲明</a></div></footer>
+</BaseLayout>
