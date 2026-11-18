@@ -3,7 +3,7 @@ import type { NearbyGuide } from './nearbyGuides';
 /** 經政府文化記憶庫及宜蘭官方旅遊資料核對的延伸專頁。 */
 export const heritageGuides: NearbyGuide[] = [
   {
-    slug: 'yilan-railway-works-office', name: '臺鐵宜蘭工務段辦公室', category: '鐵道產業歷史建築', walk: '約 3–6 分鐘',
+    slug: 'yilan-railway-works-office', name: '臺鐵宜蘭工務段辦公室', category: '鐵道產業歷史建築', walk: '約 3–6 分鐘', image: 'yilan-railway-works-office.jpg',
     address: '260 宜蘭縣宜蘭市宜興路一段236號（工務段歷史建築群）', hours: '歷史辦公建築並非一般常設展館；外觀與入內範圍依現場公告', admission: '公共通行區觀賞外觀無需購票；辦公區不開放自由參觀', sourceUrl: 'https://tcmb.culture.tw/zh-tw/detail?id=127349&indexCode=Culture_Place',
     intro: '從宜蘭車站旁的日式鐵路工程辦公建築，看見班次與月台之外的鐵道維護工作。這是相鄰工房和檔案室的行政核心。',
     history: '文化部國家文化記憶庫記載辦公室初建於1919至1920年間，後歷經修建，長期供工務段使用；它與同時期的鐵匠房、木工房和檔案室共同保存宜蘭鐵路後勤記憶。',
@@ -12,7 +12,7 @@ export const heritageGuides: NearbyGuide[] = [
     photo: '從安全人行區側向取景，將長木窗與磚柱同框；不進入鐵道作業範圍。', notice: '這裡仍有鐵道作業與設施管理需求，勿擅自進入辦公區或翻越圍界。',
   },
   {
-    slug: 'yilan-railway-archive', name: '宜蘭工務段舊檔案室', category: '鐵道產業歷史建築', walk: '約 3–6 分鐘',
+    slug: 'yilan-railway-archive', name: '宜蘭工務段舊檔案室', category: '鐵道產業歷史建築', walk: '約 3–6 分鐘', image: 'yilan-railway-archive.jpg',
     address: '260 宜蘭縣宜蘭市宜興路一段236號（工務段歷史建築群）', hours: '非一般常設開放展館；可達範圍及室內參觀依現場公告', admission: '公共通行區觀賞外觀免費；特別活動另依安排', sourceUrl: 'https://tcmb.culture.tw/zh-tw/detail?id=127363&indexCode=Culture_Place',
     intro: '百年前存放鐵路工程文書的小型木構建築。它提醒旅人：建造與維護鐵路，也需要長期保存圖面與工作檔案。',
     history: '舊檔案室1918年竣工，配合宜蘭線鐵路工程運作；2004年登錄為歷史建築，後經修復。與工務段辦公室間原有遮雨廊道相連。',
@@ -21,7 +21,7 @@ export const heritageGuides: NearbyGuide[] = [
     photo: '拍攝小屋與辦公建築並置的比例，避免把其他木造房屋誤當成檔案室。', notice: '室內並非固定開放，勿觸碰木構、進入圍界或阻礙日常工作。',
   },
   {
-    slug: 'yilan-railway-woodshop', name: '宜蘭工務段舊木工房', category: '鐵道產業歷史建築', walk: '約 3–6 分鐘',
+    slug: 'yilan-railway-woodshop', name: '宜蘭工務段舊木工房', category: '鐵道產業歷史建築', walk: '約 3–6 分鐘', image: 'yilan-railway-woodshop.jpg',
     address: '260 宜蘭縣宜蘭市宜興路一段236號（工務段歷史建築群）', hours: '外部依合法開放通道觀察；室內沒有固定旅遊開放時段', admission: '外部公共步行區免費；導覽活動另依公告', sourceUrl: 'https://tcmb.culture.tw/zh-tw/detail?id=127362&indexCode=Culture_Place',
     intro: '保存鐵路土木、泥水與木作工務記憶的1918年木構工房，適合從門板開口和建築材料理解工匠工作。',
     history: '1918年因宜蘭線鐵路建設需求設立，最初作為鐵路工程土木和木作場域；2004年登錄歷史建築，並經後續修復保存。',
@@ -30,7 +30,7 @@ export const heritageGuides: NearbyGuide[] = [
     photo: '以斜角拍木造立面與屋簷，只有獲准進入時才拍內部工作遺構。', notice: '不可自行操作、移動或攀爬歷史建築構件；開放情形依管理單位指示。',
   },
   {
-    slug: 'yilan-railway-blacksmith', name: '宜蘭工務段舊鐵匠房', category: '鐵道產業歷史建築', walk: '約 3–6 分鐘',
+    slug: 'yilan-railway-blacksmith', name: '宜蘭工務段舊鐵匠房', category: '鐵道產業歷史建築', walk: '約 3–6 分鐘', image: 'yilan-railway-blacksmith.jpg',
     address: '260 宜蘭縣宜蘭市宜興路一段236號（工務段歷史建築群）', hours: '外部觀察依現場可通行範圍；內部入場依管理公告', admission: '公共通行區不售門票；室內活動另依公告', sourceUrl: 'https://tcmb.culture.tw/zh-tw/detail?id=127365&indexCode=Culture_Place',
     intro: '見證早期鐵道金工的1918年工作房，屋頂突出的小型通風採光構造是這棟建築最容易辨認的特色。',
     history: '工房為因應宜蘭線鐵路工程而設，供金工及相關維修使用；2004年登錄宜蘭縣歷史建築，反映鐵路後勤與地方技藝。',
@@ -39,7 +39,7 @@ export const heritageGuides: NearbyGuide[] = [
     photo: '側前方仰拍屋脊通風構件與主體，不為取景越過工務段的圍界。', notice: '歷史工作房非供自行操作的體驗場，勿觸碰設施或闖入現役鐵道作業空間。',
   },
   {
-    slug: 'yilan-county-history-museum', name: '宜蘭縣史館', category: '地方史料與建築', walk: '距車站較遠，建議搭車',
+    slug: 'yilan-county-history-museum', name: '宜蘭縣史館', category: '地方史料與建築', walk: '距車站較遠，建議搭車', image: 'yilan-county-history-museum.jpg',
     address: '260 宜蘭縣宜蘭市縣政北路3號', hours: '展覽與閱覽開放時間依縣史館當期公告', admission: '參觀及活動收費或預約規定以館方公告為準', sourceUrl: 'https://travel.yilan.gov.tw/zh-tw/attraction/318/',
     intro: '蒐集地方文獻、編纂歷史與展示蘭陽記憶的縣級史館。從建築柱列到文獻展示，都適合深入理解宜蘭。',
     history: '宜蘭縣史館創立於1992年，是臺灣早期專為長期蒐集、整理和推廣地方歷史而成立的縣級史政機構，讓舊城各景點的故事有更完整的史料脈絡。',
@@ -48,7 +48,7 @@ export const heritageGuides: NearbyGuide[] = [
     photo: '從開放庭園取柱列與屋頂的層次；展品攝影依現場規定。', notice: '它不在幾米公園幾分鐘步行圈，館內閱覽、休館日和團體服務請行前核實。',
   },
   {
-    slug: 'yilan-sports-park', name: '宜蘭運動公園', category: '大型城市公園', walk: '距車站較遠，建議搭車',
+    slug: 'yilan-sports-park', name: '宜蘭運動公園', category: '大型城市公園', walk: '距車站較遠，建議搭車', image: 'yilan-sports-park.jpg',
     address: '260 宜蘭縣宜蘭市中山路一段755號', hours: '開放綠地與各運動場館可能採不同時段，依園區公告', admission: '一般綠地免費；部分場館及活動依使用規定', sourceUrl: 'https://travel.yilan.gov.tw/zh-tw/attraction/255/',
     intro: '宜蘭市南側廣闊的運動和綠地園區，適合親子活動、散步與植物季節觀察，提供不同於站前藝術區的戶外體驗。',
     history: '園區與1992年臺灣區運動會的運動設施建設有關，之後持續作為宜蘭城市運動與公共休憩的重要場域。',

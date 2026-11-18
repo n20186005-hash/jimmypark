@@ -202,4 +202,10 @@ export const photoCredits = [
   { work: '宜蘭城隍廟', author: '原始網站攝影者', license: '依原始來源使用條款', url: 'https://attach.mobile01.com/attach/202203/mobile01-453dc10eb1ffb01d2aadf62e708c9da8.jpg' },
   { work: '宜蘭演藝廳', author: '原始網站攝影者', license: '依原始來源使用條款', url: 'https://www.g337918.com.tw/wp-content/uploads/2020/11/IMG_20201107_145018-750x1000.jpg' },
   { work: '宜蘭中山公園', author: '原始網站攝影者', license: '依原始來源使用條款', url: 'https://images.vocus.cc/c9e8f1a9-7bf9-4892-8adf-799e3829acc9.png' },
+  { work: '臺鐵宜蘭工務段辦公室', author: '文化部文化資產局資料照片', license: '依原始來源使用條款', url: 'https://nchdb.boch.gov.tw/city/ILN/assets/overview/historicalBuilding/20051024000002' },
+  { work: '宜蘭工務段舊檔案室', author: 'Wikimedia Commons 原攝影者', license: '依原始檔案頁授權條款', url: 'https://commons.wikimedia.org/wiki/File:台鐵宜蘭工務段舊檔案室_01.jpg' },
+  { work: '宜蘭工務段舊木工房', author: 'Wikimedia Commons 原攝影者', license: '依原始檔案頁授權條款', url: 'https://commons.wikimedia.org/wiki/File:台鐵宜蘭工務段舊木工房外觀.jpg' },
+  { work: '宜蘭工務段舊鐵匠房', author: 'Wikimedia Commons 原攝影者', license: '依原始檔案頁授權條款', url: 'https://commons.wikimedia.org/wiki/File:台鐵宜蘭工務段舊鐵匠房.01.jpg' },
+  { work: '宜蘭縣史館', author: 'Wikimedia Commons 原攝影者', license: '依原始檔案頁授權條款', url: 'https://commons.wikimedia.org/wiki/File:Institute_of_Yilan_County_History_entrance.jpg' },
+  { work: '宜蘭運動公園', author: 'Tripadvisor 原攝影者', license: '依原始來源使用條款', url: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/db/d2/72/caption.jpg' },
 ] as const;
