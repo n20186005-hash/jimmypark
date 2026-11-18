@@ -1,12 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { nearbyGuides, nearbyMapUrl } from '../../data/nearbyGuides';
+import { nearbyDetails } from '../../data/nearbyDetails';
 
 export function getStaticPaths() {
   return nearbyGuides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
 }
 
 const { guide } = Astro.props;
+const extra = nearbyDetails[guide.slug];
 const mapUrl = nearbyMapUrl(guide.name, guide.address);
 const title = `${guide.name}｜位置、歷史特色、交通與散步路線｜宜蘭幾米公園周邊`;
 const description = `${guide.name}完整旅遊指南：${guide.intro}提供歷史背景、觀察重點、步行建議、拍照位置與獨立 Google 地圖導航。`;
@@ -23,6 +25,12 @@ const schema = {
   ],
 };
 const related = nearbyGuides.filter((item) => item.slug !== guide.slug).slice(0, 4);
+const durationBySlug: Record<string, string> = {
+  'yilan-station': '15–25 分鐘', 'diu-diu-dang-forest': '15–30 分鐘', 'jimmy-plaza': '30–45 分鐘',
+  'yilan-literature-museum': '30–60 分鐘', 'yilan-administration-museum': '40–60 分鐘',
+  'yilan-distillery': '45–90 分鐘', 'dongmen-night-market': '45–90 分鐘', 'yilan-riverside-park': '30–60 分鐘',
+};
+const duration = durationBySlug[guide.slug];
 ---
 
 <BaseLayout title={title} description={description} image={guide.image ? `/images/${guide.image}` : '/images/og-jimmypark.jpg'}>
@@ -40,16 +48,44 @@ const related = nearbyGuides.filter((item) => item.slug !== guide.slug).slice(0,
           <p class="section-kicker">宜蘭站前與舊城 · {guide.category}</p>
           <h1 class="mt-5 text-5xl font-bold leading-tight text-forest-dark sm:text-6xl">{guide.name}</h1>
           <p class="mt-6 text-lg leading-8 text-ink/75">{guide.intro}</p>
-          <div class="mt-6 flex flex-wrap gap-3 text-sm font-bold"><span class="rounded-full bg-white/80 px-4 py-2">從幾米公園步行 {guide.walk}</span><span class="rounded-full bg-white/80 px-4 py-2">{guide.hours}</span></div>
+          <div class="mt-6 flex flex-wrap gap-3 text-sm font-bold"><a class="rounded-full bg-white/80 px-4 py-2 text-forest underline" href={mapUrl} target="_blank" rel="noopener noreferrer">Google 評分與最新評論 ↗</a><span class="rounded-full bg-white/80 px-4 py-2">從幾米公園步行 {guide.walk}</span><span class="rounded-full bg-white/80 px-4 py-2">{guide.hours}</span></div>
           <div class="mt-7 flex flex-wrap gap-3"><a href={mapUrl} target="_blank" rel="noopener noreferrer" class="rounded-full bg-forest px-6 py-3 font-bold text-white">在 Google 地圖查看 {guide.name} ↗</a><a href="/route" class="rounded-full border border-forest/25 px-6 py-3 font-bold text-forest">安排散步路線</a></div>
         </div>
         {guide.image ? <img src={`/images/${guide.image}`} alt={`${guide.name}實景`} class="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-xl" loading="eager" /> : <div class="rounded-[2rem] border-2 border-forest/15 bg-white/60 p-10"><p class="text-sm font-bold tracking-widest text-forest/70">宜蘭舊城漫遊</p><p class="mt-6 text-3xl font-bold leading-snug text-forest-dark">從繪本藝術，走向城市的日常風景。</p><p class="mt-6 leading-8 text-ink/65">此頁尚無經核對的專屬照片。請利用地圖確認地點與現場景觀。</p></div>}
       </div>
     </section>
+    <section class="section-pad bg-[#fffdf7]"><div class="container-shell grid gap-10 lg:grid-cols-[1.5fr_1fr]">
+      <div><p class="section-kicker">EXPLORE YILAN</p><h2 class="mt-4 text-3xl font-bold text-forest-dark">探索{guide.name}</h2><p class="mt-5 text-lg leading-9 text-ink/75">{guide.intro} {extra.culture}</p><p class="mt-5 leading-8 text-ink/70">此處的魅力不僅是拍照，也在於了解街道、建築或自然環境如何和宜蘭人的日常生活連結。先從整體環境認識景點，再沿既有動線慢慢觀察細節，能比匆忙打卡留下更完整的旅行記憶。</p></div>
+      <aside class="card-soft p-7"><h3 class="text-2xl font-bold text-forest-dark">出發前的遊覽建議</h3><ul class="mt-5 space-y-3 leading-8 text-ink/75"><li>建議停留：{duration}，依當日開放及個人步調調整。</li><li>推薦順序：先看外觀，再依現場指示進入可參觀區域。</li><li>交通方式：以宜蘭站及舊城步行動線串聯其他景點。</li><li>拍攝時機：依天氣、光線與人潮選擇，避免妨礙通行。</li></ul></aside>
+    </div></section>
+    <section class="section-pad bg-[#f4f6ed]" aria-labelledby="management-heading"><div class="container-shell grid gap-8 lg:grid-cols-[1fr_2fr] lg:items-start">
+      <div><p class="section-kicker">ABOUT THE PLACE</p><h2 id="management-heading" class="mt-4 text-3xl font-bold text-forest-dark">關於{guide.name}</h2><p class="mt-4 font-bold text-forest">管理主體｜{extra.manager}</p></div>
+      <div class="card-soft p-7 sm:p-9"><p class="text-lg leading-9 text-ink/80">{extra.management}</p><p class="mt-5 leading-8 text-ink/70">{extra.culture}</p><a class="mt-5 inline-block font-bold text-forest underline" href={guide.sourceUrl} target="_blank" rel="noopener noreferrer">查閱相關官方資料 ↗</a></div>
+    </div></section>
+    <section class="section-pad"><div class="container-shell grid gap-9 lg:grid-cols-3">
+      <div class="lg:col-span-2"><p class="section-kicker">DISCOVER</p><h2 class="mt-4 text-3xl font-bold text-forest-dark">景點特色｜{extra.identity}</h2><p class="mt-5 leading-8 text-ink/70">{guide.intro}</p><h3 class="mt-8 text-2xl font-bold text-forest-dark">建築、文化與現場觀察</h3><ul class="mt-5 space-y-4">{extra.highlights.map((item) => <li class="card-soft p-5 leading-8 text-ink/75">{item}</li>)}</ul></div>
+      <aside class="card-soft p-7"><h2 class="text-2xl font-bold text-forest-dark">遊覽建議</h2><p class="mt-5 leading-8 text-ink/70">{extra.visit}</p><h3 class="mt-7 text-xl font-bold text-forest-dark">適合停留多久？</h3><p class="mt-3 leading-8 text-ink/70">以現場動線、開放區域與個人興趣安排。若搭配相鄰景點，可沿舊城步行路線串遊，不必每站重複折返車站。</p></aside>
+    </div></section>
     <section class="section-pad"><div class="container-shell grid gap-8 lg:grid-cols-3">
-      <article class="card-soft p-7"><h2 class="text-2xl font-bold text-forest-dark">基本資訊</h2><dl class="mt-5 space-y-4 leading-7"><div><dt class="font-bold">景點名稱</dt><dd>{guide.name}</dd></div><div><dt class="font-bold">地址</dt><dd>{guide.address}</dd></div><div><dt class="font-bold">從幾米公園步行</dt><dd>{guide.walk}（估算）</dd></div><div><dt class="font-bold">開放時間</dt><dd>{guide.hours}</dd></div><div><dt class="font-bold">門票</dt><dd>{guide.admission}</dd></div><div><dt class="font-bold">資料核對</dt><dd>2026 年 11 月 18 日 · <a class="font-bold text-forest underline" href={guide.sourceUrl} target="_blank" rel="noopener noreferrer">查看景點官方／政府資料 ↗</a></dd></div></dl></article>
+      <article class="card-soft p-7"><h2 class="text-2xl font-bold text-forest-dark">景點基本資訊</h2><dl class="mt-5 space-y-4 leading-7"><div><dt class="font-bold">正式名稱</dt><dd>{guide.name}</dd></div><div><dt class="font-bold">景點類型</dt><dd>{guide.category}</dd></div><div><dt class="font-bold">所在國家／城市</dt><dd>臺灣 · 宜蘭縣宜蘭市</dd></div><div><dt class="font-bold">Google Maps 地址／導航</dt><dd>{guide.address} · <a href={mapUrl} class="font-bold text-forest underline" target="_blank" rel="noopener noreferrer">查看地點 ↗</a></dd></div><div><dt class="font-bold">管理或營運相關單位</dt><dd>{extra.manager}</dd></div><div><dt class="font-bold">鄰近交通節點</dt><dd>臺鐵宜蘭站</dd></div><div><dt class="font-bold">從幾米公園步行</dt><dd>{guide.walk}（估算）</dd></div><div><dt class="font-bold">建議停留</dt><dd>{duration}</dd></div><div><dt class="font-bold">開放時間</dt><dd>{guide.hours}</dd></div><div><dt class="font-bold">門票</dt><dd>{guide.admission}</dd></div><div><dt class="font-bold">資料核對</dt><dd>2026 年 11 月 18 日 · <a class="font-bold text-forest underline" href={guide.sourceUrl} target="_blank" rel="noopener noreferrer">官方／政府資料 ↗</a></dd></div></dl></article>
       <article class="card-soft p-7 lg:col-span-2"><h2 class="text-2xl font-bold text-forest-dark">歷史背景與地方故事</h2><p class="mt-5 leading-8 text-ink/70">{guide.history}</p><h2 class="mt-8 text-2xl font-bold text-forest-dark">建築、景觀與觀察重點</h2><p class="mt-4 leading-8 text-ink/70">{guide.details}</p></article>
     </div></section>
+    <section class="section-pad bg-[#fffdf7]"><div class="container-shell grid gap-6 lg:grid-cols-3">
+      <article class="card-soft p-7"><p class="section-kicker">OPENING HOURS</p><h2 class="mt-4 text-2xl font-bold text-forest-dark">開放時間</h2><p class="mt-5 leading-8 text-ink/75">{guide.hours}</p><p class="mt-4 text-sm leading-7 text-ink/65">節日、維護、天候及活動期間可能調整。館舍與戶外公共空間的開放方式不同，出發前請依管理單位公告及現場資訊核實。</p></article>
+      <article class="card-soft p-7"><p class="section-kicker">ADMISSION</p><h2 class="mt-4 text-2xl font-bold text-forest-dark">門票與費用</h2><p class="mt-5 leading-8 text-ink/75">{guide.admission}</p><p class="mt-4 text-sm leading-7 text-ink/65">導覽、活動、餐飲及交通費用與入場費分開計算；優惠與票價異動以當日現場公告為準。</p></article>
+      <article class="card-soft p-7"><p class="section-kicker">HOW TO GET HERE</p><h2 class="mt-4 text-2xl font-bold text-forest-dark">如何抵達</h2><p class="mt-5 leading-8 text-ink/75">{extra.transport}</p><a class="mt-4 inline-block font-bold text-forest underline" href={mapUrl} target="_blank" rel="noopener noreferrer">{guide.name} 專屬 Google 地圖 ↗</a></article>
+    </div></section>
+    <section class="section-pad"><div class="container-shell"><p class="section-kicker">THE CHARM</p><h2 class="mt-4 text-3xl font-bold text-forest-dark">發現{guide.name}的魅力</h2><div class="mt-7 grid gap-5 md:grid-cols-2">
+      <article class="card-soft p-7"><span class="text-sm font-bold text-coral">01 · 歷史</span><h3 class="mt-3 text-2xl font-bold text-forest-dark">地方變遷</h3><p class="mt-4 leading-8 text-ink/70">{guide.history}</p></article>
+      <article class="card-soft p-7"><span class="text-sm font-bold text-coral">02 · 建築與景觀</span><h3 class="mt-3 text-2xl font-bold text-forest-dark">值得細看的空間</h3><p class="mt-4 leading-8 text-ink/70">{guide.details}</p></article>
+      <article class="card-soft p-7"><span class="text-sm font-bold text-coral">03 · 文化</span><h3 class="mt-3 text-2xl font-bold text-forest-dark">與宜蘭日常的連結</h3><p class="mt-4 leading-8 text-ink/70">{extra.culture}</p></article>
+      <article class="card-soft p-7"><span class="text-sm font-bold text-coral">04 · 核心體驗</span><h3 class="mt-3 text-2xl font-bold text-forest-dark">如何深入感受</h3><p class="mt-4 leading-8 text-ink/70">{extra.visit}</p></article>
+    </div></div></section>
+    <section class="section-pad bg-[#f4f6ed]"><div class="container-shell grid gap-7 md:grid-cols-2">
+      <article class="card-soft p-7"><h2 class="text-2xl font-bold text-forest-dark">大眾運輸與開車方式</h2><p class="mt-4 leading-8 text-ink/70">{extra.transport}</p><p class="mt-4 leading-8 text-ink/70">行前請核對即時班次、交通管制與停車公告。</p></article>
+      <article class="card-soft p-7"><h2 class="text-2xl font-bold text-forest-dark">住宿與行程安排</h2><p class="mt-4 leading-8 text-ink/70">{extra.lodging}</p><p class="mt-4 leading-8 text-ink/70">建議以宜蘭站為起點，視天氣和開放時間調整順序。</p></article>
+    </div></section>
+    <section class="section-pad"><div class="container-shell"><h2 class="text-3xl font-bold text-forest-dark">常見問答</h2><div class="mt-6 grid gap-5 md:grid-cols-2">{extra.faq.map((faq) => <article class="card-soft p-7"><h3 class="text-xl font-bold text-forest-dark">{faq.question}</h3><p class="mt-3 leading-8 text-ink/70">{faq.answer}</p></article>)}</div><h2 class="mt-12 text-3xl font-bold text-forest-dark">遊客評價與現場感受</h2><p class="mt-4 max-w-3xl leading-8 text-ink/70">想了解最新遊客體驗與評分，可前往此景點的 Google 地圖搜尋結果查閱。本站不以未核實的評分數值代替即時評價，建議交叉參考近期照片及營運公告。</p><a class="mt-5 inline-flex rounded-full border border-forest/25 px-6 py-3 font-bold text-forest" href={mapUrl} target="_blank" rel="noopener noreferrer">查看 {guide.name} 的最新評價 ↗</a></div></section>
     <section class="section-pad bg-[#fffdf7]"><div class="container-shell grid gap-10 lg:grid-cols-2">
       <div><p class="section-kicker">WALKING ROUTE</p><h2 class="mt-4 text-3xl font-bold text-forest-dark">建議步行順序</h2><ol class="mt-7 space-y-4">{guide.route.map((step, i) => <li class="flex items-start gap-4 rounded-2xl bg-paper p-5"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-sun font-bold text-forest-dark">{i + 1}</span><span class="leading-7">{step}</span></li>)}</ol></div>
       <div class="space-y-7"><div class="card-soft p-7"><h2 class="text-2xl font-bold text-forest-dark">拍照機位</h2><p class="mt-4 leading-8 text-ink/70">{guide.photo}</p></div><div class="card-soft p-7"><h2 class="text-2xl font-bold text-forest-dark">參觀須知</h2><p class="mt-4 leading-8 text-ink/70">{guide.notice}</p><p class="mt-3 leading-8 text-ink/70">若遇雨天、施工或特殊活動，請依現場標示調整路線。</p></div></div>
