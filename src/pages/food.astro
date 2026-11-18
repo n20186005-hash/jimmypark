@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { foodGuides } from '../data/foodGuides';
 import { site } from '../data/site';
 
@@ -286,17 +287,7 @@ const schema = {
     </section>
   </main>
 
-  <footer class="bg-[#162a23] px-4 py-10 text-white/65">
-    <div class="container-shell flex flex-col justify-between gap-5 text-sm sm:flex-row sm:items-center">
-      <p>© JimmyPark.org・幾米公園附近美食</p>
-      <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="頁尾導覽">
-        <a href="/" class="hover:text-white">首頁</a>
-        <a href="/route" class="hover:text-white">散步路線</a>
-        <a href="/photo-guide" class="hover:text-white">拍照指南</a>
-        <a href="/privacy" class="hover:text-white">隱私與聲明</a>
-      </nav>
-    </div>
-  </footer>
+  <SiteFooter />
 </BaseLayout>
 
 <style>

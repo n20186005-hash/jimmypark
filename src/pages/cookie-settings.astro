@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+<BaseLayout title="Cookie 設定｜宜蘭幾米公園" description="選擇是否允許 JimmyPark.org 使用 Google Analytics 統計 Cookie；必要的瀏覽器本地設定不受影響。">
+  <header class="border-b border-forest/10 bg-[#fff9ec]"><nav class="container-shell flex flex-wrap justify-between gap-4 py-5 font-bold text-forest"><a href="/">JIMMY PARK · 幾米公園</a><a href="/privacy-policy">隱私政策</a></nav></header>
+  <main id="main-content" class="storybook bg-paper"><section class="section-pad"><div class="container-shell max-w-4xl"><p class="section-kicker">COOKIE PREFERENCES</p><h1 class="mt-5 text-4xl font-bold text-forest-dark sm:text-5xl">Cookie 设置</h1><p class="mt-6 leading-8 text-ink/70">您可以決定是否讓本站載入 Google Analytics 4 統計程式。這個選擇會保存在本機瀏覽器中，且隨時可更改。</p><div class="mt-10 grid gap-5 md:grid-cols-2">
+    <article class="card-soft p-8"><h2 class="text-2xl font-bold text-forest-dark">必要的本地儲存</h2><p class="mt-4 leading-7 text-ink/70">用於記住 Cookie 選擇及散步集章進度；不依賴 Google Analytics，不提供會員追蹤功能。</p><p class="mt-5 font-bold text-forest">始終可用</p></article>
+    <article class="card-soft p-8"><h2 class="text-2xl font-bold text-forest-dark">可選擇的統計 Cookie</h2><p class="mt-4 leading-7 text-ink/70">本站沿用原有 Google Analytics 4 統計設定；您可在此停用後續頁面的分析程式載入。</p><p id="cookie-status" class="mt-5 font-bold text-forest" aria-live="polite">正在讀取您的偏好…</p><div class="mt-5 flex flex-wrap gap-3"><button id="cookie-allow" type="button" class="rounded-full bg-forest px-5 py-3 font-bold text-white">允許統計</button><button id="cookie-deny" type="button" class="rounded-full border border-forest px-5 py-3 font-bold text-forest">停用統計</button></div></article>
+  </div><p class="mt-8 text-sm leading-7 text-ink/65">停用會阻止後續載入分析程式；如瀏覽器先前已建立相關 Cookie，可另外透過瀏覽器設定刪除。詳細資訊請見 <a href="/privacy-policy" class="font-bold text-forest underline">隱私政策</a>。</p></div></section></main>
+  <SiteFooter />
+</BaseLayout>
+<script>
+  const status = document.querySelector<HTMLElement>('#cookie-status');
+  const update = () => { if (status) status.textContent = localStorage.getItem('jimmypark_analytics_consent') === 'denied' ? '目前：不載入統計' : '目前：允許統計'; };
+  update();
+  document.querySelector('#cookie-allow')?.addEventListener('click', () => { localStorage.setItem('jimmypark_analytics_consent', 'granted'); update(); window.location.reload(); });
+  document.querySelector('#cookie-deny')?.addEventListener('click', () => { localStorage.setItem('jimmypark_analytics_consent', 'denied'); update(); window.location.reload(); });
+</script>

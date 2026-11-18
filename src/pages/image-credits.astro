@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { photoCredits } from '../data/site';
+---
+<BaseLayout title="照片來源與授權｜宜蘭幾米公園" description="幾米公園旅遊指南已使用的站前與廣場實景照片之攝影來源與已知授權條款。">
+  <header class="border-b border-forest/10 bg-[#fff9ec]"><nav class="container-shell flex flex-wrap justify-between gap-4 py-5 font-bold text-forest"><a href="/">JIMMY PARK · 幾米公園</a><a href="/sources">資料來源</a></nav></header>
+  <main id="main-content" class="storybook bg-paper"><section class="section-pad"><div class="container-shell"><p class="section-kicker">IMAGE CREDITS</p><h1 class="mt-5 text-4xl font-bold text-forest-dark sm:text-5xl">實景照片來源與授權</h1><p class="mt-6 max-w-3xl leading-8 text-ink/70">本站已使用的幾米公園、宜蘭車站與周邊實景照片之作品、攝影者及授權資訊列於下方。來源與授權各依原始頁面記載；照片經尺寸調整、裁切或格式轉換。</p><div class="mt-10 grid gap-5 md:grid-cols-2">{photoCredits.map((credit) => <article class="card-soft p-7"><h2 class="text-xl font-bold text-forest-dark">{credit.work}</h2><p class="mt-3 text-ink/70">攝影者：{credit.author}</p><p class="mt-2 text-ink/70">授權：{credit.license}</p><a class="mt-4 inline-block font-bold text-forest underline" href={credit.url} target="_blank" rel="noopener noreferrer">查看原始來源與授權 ↗</a></article>)}</div><p class="mt-10 text-sm leading-7 text-ink/65">本網站所展示的圖片產權及版權歸原攝影者所有；使用前請依各作品的實際授權條款判斷，標註來源不代表取得其他用途的授權。</p></div></section></main>
+  <SiteFooter />
+</BaseLayout>

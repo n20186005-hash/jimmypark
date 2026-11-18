@@ -86,15 +86,15 @@ export const sources: SourceItem[] = [
     url: ratingSource.reviewUrl,
     urlLabel: '在 Google 地圖查看全部評價',
     updated: ratingSource.syncedAt,
-    note: '本站僅呈現評分與評價數量，不轉載逐字評價內容；評價只於頁面展示，未寫入任何結構化資料。',
+    note: '評分與評價數會隨新評論變動，最新資訊請至 Google 地圖查看。',
   },
 ];
 
-/** 照片授權來源（與頁尾授權摘要共用同一份資料） */
+/** 照片來源（與獨立圖片來源頁共用同一份資料） */
 export const photoSource = {
   category: '照片',
-  label: '真實照片授權（Wikimedia Commons / Creative Commons）',
-  detail: '照片依各自的 CC 條款使用，已進行尺寸調整、裁切與 WebP 轉檔；版權歸原作者所有。',
+  label: '實景照片來源（Wikimedia Commons 與其他來源）',
+  detail: '各照片來源與原始條款不同；部分採用 Creative Commons 授權，版權歸原攝影者所有。本站圖片經尺寸調整、裁切或格式轉換。',
   items: photoCredits.map((credit) => ({
     label: `${credit.work}｜${credit.author}｜${credit.license}`,
     url: credit.url,

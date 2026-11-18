@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import Picture from '../components/Picture.astro';
 import StampCard from '../components/StampCard.astro';
 import { routeGuides } from '../data/routeGuides';
@@ -229,17 +230,7 @@ const schema = {
     </section>
   </main>
 
-  <footer class="storybook-footer bg-[#1b302a] px-4 py-10 text-white/65">
-    <div class="container-shell flex flex-col justify-between gap-3 text-sm sm:flex-row">
-      <p>© JimmyPark.org</p>
-      <div class="flex flex-wrap gap-x-5 gap-y-2">
-        <a href="/" class="hover:text-white">景點指南</a>
-        <a href="/photo-guide" class="hover:text-white">拍照指南</a>
-        <a href="/postcard" class="hover:text-white">製作紀念卡</a>
-        <a href="/privacy" class="hover:text-white">隱私與聲明</a>
-      </div>
-    </div>
-  </footer>
+  <SiteFooter />
 
   <script>
     import '../scripts/stamps';

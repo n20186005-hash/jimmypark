@@ -122,7 +122,7 @@ export const faqs = [
   },
   {
     q: '幾米公園附近有什麼美食？',
-    a: '站前與舊城步行範圍內有宜蘭小吃、麵食、冰品與咖啡等類型可選。本站「附近美食」頁只整理類型與選店方向，不推薦特定商家，實際營業與價格請以店家公告為準。',
+    a: '站前與舊城步行範圍內有宜蘭小吃、麵食、冰品與咖啡等選擇。可以參考「附近美食」頁的步行時間、餐點與價格資訊；實際營業與價格請以店家公告為準。',
   },
   {
     q: '建議安排多久？',
@@ -158,7 +158,7 @@ export const faqs = [
   },
   {
     q: '幾米公園是官方經營的嗎？',
-    a: '公共藝術由宜蘭縣政府規劃設置，現場維護與周邊設施由各權責單位負責。JimmyPark.org 是獨立製作非營利旅遊科普網站，不是官方網站。',
+    a: '公共藝術由宜蘭縣政府規劃設置，現場維護與周邊設施由各權責單位負責。景點活動和維修資訊請參考相關單位公告。',
   },
   {
     q: '附近哪裡可以休息或上洗手間？',
@@ -197,4 +197,9 @@ export const photoCredits = [
     license: 'CC BY-SA 2.0',
     url: 'https://commons.wikimedia.org/wiki/File:2020-08-05_Yilan_Happy_Station_02.jpg',
   },
+  { work: '宜蘭美術館建築', author: '文化部文化資產局資料照片', license: '依原始來源使用條款', url: 'https://data.boch.gov.tw/upload/representImageFile/2021-11-15/fc81b85a-bd89-43c4-906c-832036c5a1e5/%E5%8F%B0%E7%81%A3%E9%8A%80%E8%A1%8C%E5%AE%9C%E8%98%AD%E5%88%86%E8%A1%8C%28%E7%BE%8E%E8%A1%93%E9%A4%A8%29_A999513.jpg' },
+  { work: '昭應宮建築', author: '原始新聞圖片攝影者', license: '依原始來源使用條款', url: 'https://uc.udn.com.tw/photo/2025/03/02/realtime/31584210.jpg' },
+  { work: '宜蘭城隍廟', author: '原始網站攝影者', license: '依原始來源使用條款', url: 'https://attach.mobile01.com/attach/202203/mobile01-453dc10eb1ffb01d2aadf62e708c9da8.jpg' },
+  { work: '宜蘭演藝廳', author: '原始網站攝影者', license: '依原始來源使用條款', url: 'https://www.g337918.com.tw/wp-content/uploads/2020/11/IMG_20201107_145018-750x1000.jpg' },
+  { work: '宜蘭中山公園', author: '原始網站攝影者', license: '依原始來源使用條款', url: 'https://images.vocus.cc/c9e8f1a9-7bf9-4892-8adf-799e3829acc9.png' },
 ] as const;

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { practicalGuides } from '../../data/practicalGuides';
+export function getStaticPaths() {
+  return practicalGuides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+const { guide } = Astro.props;
+const pageUrl = `https://jimmypark.org/guide/${guide.slug}`;
+const schema = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Article', headline: guide.name, description: guide.intro, mainEntityOfPage: pageUrl, dateModified: guide.updated, author: { '@type': 'Organization', name: 'JimmyPark.org' } },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '幾米公園', item: 'https://jimmypark.org/' },
+    { '@type': 'ListItem', position: 2, name: '旅遊攻略', item: 'https://jimmypark.org/guide' },
+    { '@type': 'ListItem', position: 3, name: guide.name, item: pageUrl },
+  ] },
+] };
+---
+<BaseLayout title={`${guide.name}｜2026 宜蘭幾米公園旅遊指南`} description={guide.intro} geo={null}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <header class="border-b border-forest/10 bg-[#fff9ec]"><nav class="container-shell flex flex-wrap justify-between gap-4 py-5 font-bold text-forest"><a href="/">JIMMY PARK · 幾米公園</a><div class="flex flex-wrap gap-5"><a href="/guide">實用攻略</a><a href="/nearby">周邊景點</a></div></nav></header>
+  <main id="main-content" class="storybook bg-paper text-ink">
+    <section class="section-pad bg-[#e4efeb]"><div class="container-shell max-w-5xl"><p class="section-kicker">TRAVEL PLANNING · 核對 {guide.updated}</p><h1 class="mt-5 text-4xl font-bold leading-tight text-forest-dark sm:text-6xl">{guide.name}</h1><p class="mt-6 text-xl leading-9 text-forest-dark">{guide.tagline}</p><p class="mt-7 max-w-3xl leading-9 text-ink/75">{guide.intro}</p><div class="mt-7 flex flex-wrap gap-3"><a href="/nearby" class="rounded-full bg-forest px-6 py-3 font-bold text-white">探索附近景點</a><a href="https://maps.app.goo.gl/VQnxG5cirQC55Qxd6" target="_blank" rel="noopener noreferrer" class="rounded-full border border-forest/25 px-6 py-3 font-bold text-forest">幾米公園 Google 地圖 ↗</a></div></div></section>
+    <section class="section-pad"><div class="container-shell"><p class="section-kicker">KNOW BEFORE YOU GO</p><h2 class="mt-4 text-3xl font-bold text-forest-dark">行前最重要的四件事</h2><div class="mt-8 grid gap-5 md:grid-cols-2">{guide.highlights.map((item, i) => <article class="card-soft p-7"><p class="font-bold text-coral">{String(i+1).padStart(2,'0')}</p><h3 class="mt-3 text-2xl font-bold text-forest-dark">{item.title}</h3><p class="mt-4 leading-8 text-ink/75">{item.body}</p></article>)}</div></div></section>
+    <section class="section-pad bg-[#f4f6ed]"><div class="container-shell grid gap-10 lg:grid-cols-[1.2fr_1fr]"><div><h2 class="text-3xl font-bold text-forest-dark">實際行動順序</h2><ol class="mt-7 space-y-4">{guide.steps.map((step, i) => <li class="flex items-start gap-4 rounded-2xl bg-white p-5"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-sun font-bold text-forest-dark">{i+1}</span><span class="leading-8">{step}</span></li>)}</ol></div><aside class="card-soft p-7"><h2 class="text-2xl font-bold text-forest-dark">相關景點與路線</h2><ul class="mt-6 space-y-4">{guide.links.map((link) => <li><a href={link.href} class="font-bold text-forest underline">{link.label} →</a></li>)}</ul><p class="mt-8 leading-8 text-ink/65">官方開放、收費、交通資訊可能調整，出發當天請以現場公告為準。</p></aside></div></section>
+    <section class="section-pad"><div class="container-shell max-w-5xl"><h2 class="text-3xl font-bold text-forest-dark">常見問答</h2><div class="mt-7 grid gap-5">{guide.faq.map((item) => <article class="card-soft p-7"><h3 class="text-xl font-bold text-forest-dark">{item.question}</h3><p class="mt-4 leading-8 text-ink/70">{item.answer}</p></article>)}</div><h2 class="mt-12 text-2xl font-bold text-forest-dark">資料來源與更新</h2><p class="mt-4 leading-8">內容整理與日期：{guide.updated}。資料隨管理與交通公告可能變動。</p><ul class="mt-4 space-y-3">{guide.source.map((source) => <li><a class="font-bold text-forest underline" href={source.href} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></li>)}</ul></div></section>
+  </main>
+  <SiteFooter />
+</BaseLayout>

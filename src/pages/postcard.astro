@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { routes } from '../data/site';
 
 const formats = [
@@ -297,12 +298,7 @@ const templates = [
     </div>
   </dialog>
 
-  <footer class="storybook-footer bg-[#1b302a] px-4 py-10 text-white/65">
-    <div class="container-shell flex flex-col justify-between gap-3 text-sm sm:flex-row">
-      <p>© JimmyPark.org</p>
-      <p>照片本機處理・不會上傳或儲存</p>
-    </div>
-  </footer>
+  <SiteFooter />
 
   <script>
     import '../scripts/stamps';

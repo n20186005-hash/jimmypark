@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SourcesSection from '../components/SourcesSection.astro';
+---
+<BaseLayout title="資料來源與更新時間｜宜蘭幾米公園" description="宜蘭幾米公園旅遊資訊的官方來源、幾米作品、天氣、臺鐵、Google 地圖評價同步時間、實景照片及更新聲明。">
+  <header class="border-b border-forest/10 bg-[#fff9ec]"><nav class="container-shell flex flex-wrap justify-between gap-4 py-5 font-bold text-forest"><a href="/">JIMMY PARK · 幾米公園</a><a href="/image-credits">照片來源</a></nav></header>
+  <main id="main-content" class="storybook bg-paper"><SourcesSection /></main>
+  <SiteFooter />
+</BaseLayout>

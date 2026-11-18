@@ -9,14 +9,13 @@ import FacilityGrid from '../components/FacilityGrid.astro';
 import RatingPanel from '../components/RatingPanel.astro';
 import HistoryStory from '../components/HistoryStory.astro';
 import StewardshipSection from '../components/StewardshipSection.astro';
-import SourcesSection from '../components/SourcesSection.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import {
   site,
   quickFacts,
   routes,
   highlights,
   faqs,
-  photoCredits,
 } from '../data/site';
 import {
   attraction,
@@ -26,7 +25,6 @@ import {
 } from '../data/attraction';
 import { landmarks } from '../data/landmarks';
 import { nearbyGuides } from '../data/nearbyGuides';
-import { officialAlertSource } from '../data/weather';
 
 /**
  * 實體綁定用的節點 id（知識圖譜錨點）
@@ -524,7 +522,7 @@ const faqSchema = {
         </div>
 
         <p class="mt-10 text-xs leading-6 text-ink/60">
-          以上實景照片皆為實拍照片，依各自的 Creative Commons 授權條款使用，並已進行尺寸調整、裁切與 WebP 轉檔；版權歸原作者所有，完整授權清單請見頁尾「隱私與授權摘要」。
+          查看 <a href="/image-credits" class="font-bold text-forest underline">實景照片來源與授權</a>，了解作品、攝影者和授權資訊。
         </p>
       </div>
     </section>
@@ -667,7 +665,9 @@ const faqSchema = {
         <p class="mt-8 text-xs leading-6 text-ink/60">
           步行時間為約略估算，僅供行程安排參考；各館舍的開放時間、休館日與入館規則請以官方公告為準。
         </p>
-        <a href="/nearby" class="mt-5 inline-flex rounded-full bg-forest px-6 py-3 font-bold text-white">探索全部 8 個周邊景點 →</a>
+        <a href="/nearby" class="mt-5 inline-flex rounded-full bg-forest px-6 py-3 font-bold text-white">探索全部 {nearbyGuides.length} 個周邊景點 →</a>
+        <a href="/guide" class="ml-3 mt-5 inline-flex font-bold text-forest underline underline-offset-4">停車、交通、門票與站前散步攻略 →</a>
+        <a href="/nearby/facilities" class="ml-3 mt-5 inline-flex font-bold text-forest underline underline-offset-4">查看14個周邊設施精確定位 →</a>
       </div>
     </section>
 
@@ -712,7 +712,6 @@ const faqSchema = {
       </div>
     </section>
 
-    <SourcesSection />
 
     <section class="storybook-cta-wrap bg-sun px-4 py-16 sm:py-20">
       <div class="storybook-cta container-shell rounded-[2rem] bg-forest-dark px-6 py-12 text-center text-white sm:px-12 lg:py-16">
@@ -724,114 +723,7 @@ const faqSchema = {
     </section>
   </main>
 
-  <footer class="storybook-footer bg-[#1b302a] pb-10 pt-14 text-white/70">
-    <div class="container-shell">
-      <div class="grid gap-10 border-b border-white/10 pb-10 lg:grid-cols-[1.1fr_.9fr]">
-        <div>
-          <p class="text-xl font-bold text-white">JimmyPark.org</p>
-          <p class="mt-3 max-w-xl text-sm leading-6">宜蘭幾米公園獨立旅遊指南。內容以行前決策、步行路線與現場禮儀為核心，不提供訂票、登入或商業預約服務。</p>
-          <p class="mt-4 max-w-xl text-sm leading-6">
-            如需官方公告與區域旅遊資訊，請參考
-            <a
-              class="font-bold text-white underline decoration-white/30 underline-offset-4 transition hover:decoration-white"
-              href={attraction.govtTourismUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {attraction.govtTourismLabel}
-            </a>
-            與
-            <a
-              class="font-bold text-white underline decoration-white/30 underline-offset-4 transition hover:decoration-white"
-              href={attraction.nationalTourismUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {attraction.nationalTourismLabel}
-            </a>。
-          </p>
-
-          <div class="mt-6">
-            <p class="text-xs font-bold tracking-[0.16em] text-white/50">官方資訊來源（出站連結）</p>
-            <ul class="mt-3 grid gap-2 text-sm">
-              <li>
-                <a class="underline decoration-white/25 underline-offset-4 transition hover:text-white" href={attraction.govtTourismUrl} target="_blank" rel="noopener noreferrer">
-                  {attraction.govtTourismLabel}　travel.yilan.gov.tw
-                </a>
-              </li>
-              <li>
-                <a class="underline decoration-white/25 underline-offset-4 transition hover:text-white" href={attraction.nationalTourismUrl} target="_blank" rel="noopener noreferrer">
-                  {attraction.nationalTourismLabel}　taiwan.net.tw
-                </a>
-              </li>
-              <li>
-                <a class="underline decoration-white/25 underline-offset-4 transition hover:text-white" href={attraction.officialWorkUrl} target="_blank" rel="noopener noreferrer">
-                  {attraction.officialWorkLabel}　jimmyspa.com
-                </a>
-              </li>
-              <li>
-                <a class="underline decoration-white/25 underline-offset-4 transition hover:text-white" href={officialAlertSource.url} target="_blank" rel="noopener noreferrer">
-                  {officialAlertSource.name}（氣象警特報）　cwa.gov.tw
-                </a>
-              </li>
-              <li>
-                <a class="underline decoration-white/25 underline-offset-4 transition hover:text-white" href={attraction.mapsShareUrl} target="_blank" rel="noopener noreferrer">
-                  Google 地圖・幾米公園景點頁
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div class="grid gap-3 text-sm sm:grid-cols-2">
-          <a class="rounded-xl border border-white/10 px-4 py-3 transition hover:bg-white/5" href="#weather">即時天氣</a>
-          <a class="rounded-xl border border-white/10 px-4 py-3 transition hover:bg-white/5" href="#seasons">季度策略</a>
-          <a class="rounded-xl border border-white/10 px-4 py-3 transition hover:bg-white/5" href="#recommended-routes">推薦行程</a>
-          <a class="rounded-xl border border-white/10 px-4 py-3 transition hover:bg-white/5" href="/route">散步路線</a>
-          <a class="rounded-xl border border-white/10 px-4 py-3 transition hover:bg-white/5" href="/photo-guide">拍照指南</a>
-          <a class="rounded-xl border border-white/10 px-4 py-3 transition hover:bg-white/5" href="/food">附近美食</a>
-          <a class="rounded-xl border border-white/10 px-4 py-3 transition hover:bg-white/5" href="/nearby">周邊景點</a>
-          <a class="rounded-xl border border-white/10 px-4 py-3 transition hover:bg-white/5" href="#transport">交通停車</a>
-          <a class="rounded-xl border border-white/10 px-4 py-3 transition hover:bg-white/5" href="#facilities">周邊設施</a>
-          <a class="rounded-xl border border-white/10 px-4 py-3 transition hover:bg-white/5" href="#history">景點故事</a>
-          <a class="rounded-xl border border-white/10 px-4 py-3 transition hover:bg-white/5" href="#reviews">旅客評價</a>
-          <a class="rounded-xl border border-white/10 px-4 py-3 transition hover:bg-white/5" href="#faq">常見問題</a>
-          <a class="rounded-xl border border-white/10 px-4 py-3 transition hover:bg-white/5" href="/postcard">製作紀念卡</a>
-          <a class="rounded-xl border border-white/10 px-4 py-3 transition hover:bg-white/5" href="/privacy">隱私與聲明</a>
-        </div>
-      </div>
-
-      <details class="mt-8 rounded-2xl border border-white/10 bg-white/5 p-5 text-sm leading-6">
-        <summary class="cursor-pointer font-bold text-white">隱私與授權摘要</summary>
-        <div class="mt-4 space-y-4 text-white/60">
-          <p>本站為獨立旅遊資訊網站，並非幾米品牌、宜蘭縣政府、臺灣鐵路公司或任何景點營運單位的官方網站。景點狀態可能變動，請以現場公告為準。</p>
-          <p>本站使用 Google Analytics 4 了解匿名化的網站使用情形，不提供會員登入，也不建立使用者資料庫。</p>
-          <div>
-            <p class="font-bold text-white/80">真實照片授權：</p>
-            <ul class="mt-2 space-y-1">
-              {photoCredits.map((credit) => (
-                <li>
-                  <a class="underline decoration-white/25 underline-offset-4 hover:text-white" href={credit.url} target="_blank" rel="noopener noreferrer">
-                    {credit.work}｜{credit.author}｜{credit.license}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p class="mt-2">照片已進行尺寸調整、裁切與 WebP 轉檔；社群分享圖另加入文字排版。外部連結僅保留地圖導航與必要授權來源。</p>
-          </div>
-          <p><a class="font-bold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white" href="/privacy">閱讀完整隱私與聲明</a></p>
-        </div>
-      </details>
-
-      <p class="mt-6 text-xs leading-6 text-white/50">
-        頁面實景照片均為實拍照片，依各自的 Creative Commons 授權條款使用，並已進行尺寸調整、裁切與 WebP 轉檔；版權歸原作者所有，未經授權請勿另行轉載商用。
-      </p>
-
-      <div class="mt-8 flex flex-col justify-between gap-3 text-xs text-white/45 sm:flex-row">
-        <p>© JimmyPark.org</p>
-        <p>獨立旅遊指南・非官方網站</p>
-      </div>
-    </div>
-  </footer>
+  <SiteFooter />
 
   <script>
     import '../scripts/stamps';

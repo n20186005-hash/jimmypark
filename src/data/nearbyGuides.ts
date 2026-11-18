@@ -1,10 +1,12 @@
 /** 各地點獨立導覽；地圖以完整景點名稱查詢，避免誤指幾米公園座標。 */
+import { heritageGuides } from './nearbyHeritageGuides';
 export type NearbyGuide = {
   slug: string; name: string; category: string; walk: string; image?: string;
   address: string; hours: string; admission: string; sourceUrl: string; mapCoordinates?: string;
   intro: string; history: string; details: string; route: string[]; photo: string; notice: string;
 };
 export const nearbyGuides: NearbyGuide[] = [
+  ...heritageGuides,
   { slug: 'yilan-station', name: '宜蘭火車站', category: '鐵道建築', walk: '出站即達', image: 'hero-960.webp',
     address: '260003 宜蘭縣宜蘭市和睦里光復路1號', hours: '車站服務時間 04:15–23:50（列車時刻可能調整）', admission: '進出站大廳免費；搭乘列車須購票', sourceUrl: 'https://www.railway.gov.tw/tra-tip-web/tip/tip00H/tipH41/viewStaInfo/7190',
     intro: '宜蘭舊城的交通門戶，站前建築以森林與長頸鹿圖像迎接旅人，也是步行探索幾米主題廣場的自然起點。',
@@ -61,6 +63,24 @@ export const nearbyGuides: NearbyGuide[] = [
     details: '看河岸地形、植栽與步道的關係，雨後尤其留意水位及地面狀況。',
     route: ['從舊城向河岸方向步行', '沿開放步道選擇短段散步', '於安全處停留觀察景觀後循原路折返'], photo: '利用河道曲線與植栽形成前景，勿進入護岸外或封閉區域。',
     notice: '豪雨、颱風或河水上漲時避免靠近水邊，依封閉公告調整行程。' },
+  { slug: 'happy-transfer-station', name: '幸福轉運站', category: '親子公共藝術', walk: '約 4–7 分鐘', image: 'happy-station-960.webp',
+    address: '260 宜蘭縣宜蘭市宜興路一段117號', hours: '冬季（11–4月）週四至週二 09:00–17:30；夏季（5–10月）09:30–18:00；週三休館（假日可能調整）', admission: '戶外公共藝術免費；部分活動依現場規定', sourceUrl: 'https://tcmb.culture.tw/zh-tw/detail?id=132507&indexCode=Culture_Place', mapCoordinates: '24.751733,121.756183',
+    intro: '舊國光客運站轉型的童趣空間，以幾米《忘記親一下》意象、圖書巴士與親子共讀延續宜蘭站前的繪本旅行。', history: '原址是宜蘭的重要公路客運車站；2013年起由政府規劃活化，後加入友善閱讀與親子公共藝術，將交通記憶轉成共享空間。', details: '看舊站場尺度、彩色巴士與動物裝置的排列，理解從候車到停留遊憩的空間轉換。', route: ['由幾米廣場沿人行道前往', '先從外緣欣賞巴士與裝置', '依當日公告使用開放區域並回到站前路線'], photo: '可將圖書巴士與親子裝置同框，留意孩童活動安全及他人隱私。', notice: '室內、活動與遊具可能各有開放時段；請依現場管理人員指示。' },
+  { slug: 'yilan-art-museum', name: '宜蘭美術館', category: '美術與歷史建築', walk: '約 12–18 分鐘', image: 'yilan-art-museum.jpg',
+    address: '260004 宜蘭縣宜蘭市中山路三段1號', hours: '週二至週日 09:00–17:00；週一原則休館（國定假日例外）', admission: '展覽票價、免票或優惠以館方當期公告為準', sourceUrl: 'https://ymoa.e-land.gov.tw/',
+    intro: '由臺灣銀行宜蘭分行舊址活化的城市美術館，結合舊建築、金庫細節與不定期更替的展覽。', history: '建築原為銀行營業空間，經歷不同年代修復後轉作宜蘭美術展覽場所，保存城市金融與文化兩段記憶。', details: '留意厚實金庫門、老建築立面、光廊與展廳的對照，觀看修復痕跡如何成為展場的一部分。', route: ['從宜蘭站沿光復路往中山路', '先看入口立面與戶外雕塑', '依當期展覽動線入館，再步行前往設治紀念館'], photo: '建築外觀可由合法人行空間取景；室內展品攝影須經館方許可。', notice: '展覽與投票日等特殊休館可能變更，禁止觸碰作品。' },
+  { slug: 'zhaoying-temple', name: '昭應宮', category: '媽祖信仰與古蹟', walk: '約 12–17 分鐘', image: 'zhaoying-temple.jpg',
+    address: '260 宜蘭縣宜蘭市中山路三段106號', hours: '官方旅遊資料列每日 05:30–20:00；祭典期間可能調整', admission: '一般參拜免費；法會與個別服務依廟方公告', sourceUrl: 'https://travel.yilan.gov.tw/zh-tw/attraction/416/',
+    intro: '宜蘭舊城重要的媽祖信仰中心，三殿式格局、龍柱與木石雕見證清代地方開發和匠藝。', history: '創建於清嘉慶年間，1834年重建並調整朝向，廟宇也承載地方信仰、科舉與城市社群的故事。', details: '由三川殿觀察石雕龍柱、青獅與簷下木雕，再循正殿和後殿看不同年代的匾額及祭祀空間。', route: ['由舊城中山路三段抵達', '從廟埕觀看門面與龍柱', '以不干擾祭祀為原則依序欣賞各殿'], photo: '在廟埕取正面構圖，室內拍攝先詢問並避開信眾正面。', notice: '宗教場域請低聲參觀；大型祭典、香火及動線以廟方安排為準。' },
+  { slug: 'yilan-city-god-temple', name: '宜蘭城隍廟', category: '地方信仰與歷史', walk: '約 16–22 分鐘', image: 'yilan-city-god-temple.jpg',
+    address: '260 宜蘭縣宜蘭市城隍街10號（文化記憶庫所載）', hours: '參拜開放時段依廟方現場公告核實', admission: '一般參拜以廟方現場公告為準', sourceUrl: 'https://tcmb.culture.tw/zh-tw/detail?id=155036&indexCode=Culture_Place', mapCoordinates: '24.758945,121.751066',
+    intro: '宜蘭舊城的城隍信仰據點，廟宇重建故事、街巷與祭典傳統連結昔日居民生活。', history: '1927年舊廟前殿受損後進行重建，從相關文獻可見地方士紳與信眾參與修復的歷史。', details: '留意廟前石材、前殿柱面及街巷尺度，對照文獻中的紅白磚和大理石修建記錄。', route: ['由中山路轉入城隍街', '在廟前安全處看街巷立面', '依現場開放情況進入並尊重祭拜動線'], photo: '從街巷入口帶入廟宇立面，不占用道路或影響香客。', notice: '不同文化資料記有城隍街10號與12號，請以 Google 地圖廟宇名稱和現場門牌確認入口；開放時間亦請現場核實。' },
+  { slug: 'yilan-performing-arts-center', name: '宜蘭演藝廳', category: '表演藝術建築', walk: '約 15–20 分鐘', image: 'yilan-performing-arts-center.jpg',
+    address: '260 宜蘭縣宜蘭市中山路二段482號', hours: '室內開放隨演出、活動與場館公告；公園戶外動線另依管理規定', admission: '戶外欣賞建築免費；演出依節目售票', sourceUrl: 'https://travel.yilan.gov.tw/zh-tw/attraction/317/',
+    intro: '位在宜蘭中山公園旁的劇場建築，以綠色屋頂、在地材料和三面開放式舞台呈現地方表演文化。', history: '1990年代由縣府規劃，建築師劉可強設計，1997年啟用，成為宜蘭音樂、舞蹈與戲曲展演的重要場域。', details: '看綠鋼屋頂、洗宜蘭石與紅磚鋪面的組合，並從導覽資料理解三面式舞台與觀眾席關係。', route: ['先由中山公園步道接近建築', '在公共區域觀察屋頂和立面', '有購票演出時依入場時段進入劇場'], photo: '建議在公園步道取景，使綠蔭與屋頂同框；演出攝影依主辦規定。', notice: '沒有演出不代表室內可自由入場，請先查詢節目和售票公告。' },
+  { slug: 'yilan-zhongshan-park', name: '宜蘭中山公園', category: '城市歷史公園', walk: '約 13–18 分鐘', image: 'yilan-zhongshan-park.jpg',
+    address: '260 宜蘭縣宜蘭市中山路二段482號周邊（宜蘭演藝廳旁）', hours: '戶外公園依現場公告開放；紀念設施與活動區可能管理', admission: '一般戶外步行免費', sourceUrl: 'https://tcmb.culture.tw/zh-tw/detail?id=162458&indexCode=Culture_Place',
+    intro: '宜蘭舊城的歷史綠地，可在公園步道觀察獻馘碑、林蔭與現代演藝廳之間的年代對話。', history: '公園保留不同時期的城市公共記憶，其中1911年建立的獻馘碑涉及殖民治理及原住民族歷史，適合結合多元史觀閱讀。', details: '從步道觀看碑體高度、基座與周邊樹木，再比較一旁當代演藝建築的材料和尺度。', route: ['由中山路二段進入公園步道', '在不跨越防護設施前提下觀看紀念碑', '沿綠地走至演藝廳建築外緣'], photo: '利用樹冠與步道形成公園景深；拍攝紀念碑時保留周邊歷史脈絡。', notice: '紀念碑承載複雜的殖民與族群歷史，宜尊重不同觀點；雨後留意石階濕滑。' },
 ];
 
 export const nearbyMapUrl = (name: string, address: string) =>
