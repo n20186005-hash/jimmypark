@@ -4,7 +4,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import { foodGuides } from '../data/foodGuides';
 import { site } from '../data/site';
 
-const title = '幾米公園附近美食｜價格、份量與熱量參考';
+const title = '宜蘭幾米公園附近美食｜火車站小吃、步行路線與價格參考';
 const description = '整理宜蘭幾米公園與宜蘭火車站附近 5 個美食選擇，包含步行時間、參考價格、常見份量熱量估算、點餐建議與地圖。';
 
 const schema = {
@@ -29,6 +29,7 @@ const schema = {
 ---
 
 <BaseLayout title={title} description={description} image="/images/food/xiaolongbao.jpg">
+  <script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"幾米主題廣場（幾米公園）","item":"https://jimmypark.org/"},{"@type":"ListItem","position":2,"name":"附近美食","item":"https://jimmypark.org/food"}]}</script>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
   <header class="fixed inset-x-0 top-0 z-50 border-b border-forest/10 bg-[#fff9ec]/92 backdrop-blur-xl">

@@ -47,9 +47,8 @@ const schema = {
       url: site.url,
       description:
         '獨立製作的非營利旅遊科普網站，與幾米品牌、宜蘭縣政府及各景點營運單位沒有隸屬或授權關係。',
-      publishingPrinciples: `${site.url}/privacy`,
+      publishingPrinciples: `${site.url}/terms-of-service`,
       ownershipFundingInfo: '本站為獨立製作、非營利，未接受任何景點、商家或官方單位贊助。',
-      sameAs: [attraction.officialWorkUrl],
     },
     {
       '@type': 'WebSite',
@@ -136,16 +135,6 @@ const schema = {
         { '@type': 'LocationFeatureSpecification', name: '主要動線平緩好走', value: true },
       ],
       touristType: ['親子旅客', '情侶', '攝影愛好者', '鐵道旅客'],
-    },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': `${site.url}/#breadcrumb`,
-      itemListElement: attraction.breadcrumb.map((name, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name,
-        item: index === 0 ? `${site.url}/` : undefined,
-      })),
     },
   ],
 };

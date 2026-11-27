@@ -102,7 +102,7 @@ export const nearbyClusterStatement =
 /** TDK / OG（由實體欄位推導，確保標題與內文實體一致） */
 export const seo = {
   url: 'https://jimmypark.org',
-  title: '宜蘭幾米公園（幾米廣場）攻略｜交通、停車、門票與拍照',
+  title: '宜蘭幾米公園（幾米主題廣場）完整攻略｜交通停車、門票、必拍裝置與周邊順遊',
   description:
     '宜蘭幾米公園（幾米主題廣場）最新攻略！提供宜蘭火車站交通、周邊景點（丟丟噹森林、幸福轉運站）、停車、門票與開放時間資訊，以及熱門拍攝點介紹。',
   ogTitle: '宜蘭幾米公園（幾米廣場）攻略｜交通、停車、門票與拍照',
